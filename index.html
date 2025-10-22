@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Für dich ❤️</title>
+  <meta name="description" content="Nur für dich." />
+  <link rel="preload" as="audio" href="song.mp3" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="bg"></canvas>
+
+  <main class="wrap">
+    <section class="card" id="hero">
+      <div class="badge">💕 Love Mode aktiviert</div>
+      <h1 class="title">Hey <span id="who">du</span> – kleiner Zwerg.</h1>
+      <p class="subtitle">
+        Ich hab da was Kleines gebaut. Ein Klick startet Musik & Magie. Und ja: <strong>I love you</strong>.
+      </p>
+      <div class="inputline">
+        <label for="nickInput">Wie darf ich dich hier nennen?</label>
+        <input id="nickInput" type="text" placeholder="z.B. Prinzessin" />
+        <button id="nickSave" class="btn ghost">Speichern</button>
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Starte die Überraschung</button>
+        <button id="muteBtn" class="btn ghost" aria-pressed="false">🔈 Ton aus</button>
+        <button id="spawnHearts" class="btn ghost">💗 Herzregen</button>
+      </div>
+      <audio id="player" src="song.mp3" preload="auto"></audio>
+      <p class="mini">Hinweis: Browser blocken Autoplay mit Ton → Ein Klick reicht.</p>
+    </section>
+
+    <section class="card grid two">
+      <div>
+        <h2>Gründe, warum du unglaublich bist</h2>
+        <ul class="reasons" id="reasons">
+          <li>Dein Lachen macht jeden Raum heller.</li>
+          <li>Du bist süß, humorvoll und so liebevoll.</li>
+          <li>Mit dir fühlt sich alles nach Zuhause an.</li>
+        </ul>
+        <div class="actions">
+          <button id="moreBtn" class="btn">Mehr Komplimente ✨</button>
+          <button id="shuffleBtn" class="btn ghost">Zufällig mischen</button>
+        </div>
+      </div>
+
+      <div>
+        <h2>Love-Meter</h2>
+        <div class="fun">
+          <label for="loveMeter">Level:</label>
+          <input type="range" id="loveMeter" min="0" max="100" value="99" />
+          <span id="loveValue">100%</span>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <button id="holdBtn" class="btn primary">Halte 2 Sekunden für einen Brief 💌</button>
+        </div>
+        <p class="mini">Tipp: Sammle Herzen – jeder Klick lässt eins steigen. Zähler unten.</p>
+        <p class="badge">Gesammelte Herzen: <span id="heartCount">0</span></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Kleine Spielerei</h2>
+      <p class="lead">Klick oder tipp irgendwo → Funken & Herzchen. Weil Liebe Funken schlägt.</p>
+    </section>
+
+    <section class="card" id="lyricsCard">
+        <h2>Lyrics</h2>
+        <div id="lyricsView" aria-live="polite"></div>
+    </section>
+  </main>
+
+   <footer class="foot">
+    Gemacht mit ❤️ von <span class="sig">mir</span> – nur für <span class="sig">dich</span>.
+  </footer>
+
+  <!-- Brief als Dialog -->
+  <dialog id="letter">
+    <div class="hd">
+      <strong>Ein Brief an dich 💌</strong>
+      <button id="closeLetter" class="btn ghost">Schließen</button>
+    </div>
+    <div class="bd">
+      <p>
+        Ich liebe dich – heute, morgen, jeden Tag. Du bist meine Ruhe und mein Feuer.
+        Es ist verrückt, wie du alles leichter und schöner machst. Danke, dass es dich gibt.
+      </p>
+      <p>
+        Wenn du lachst, vergesse ich Zeit. Wenn du da bist, fühlt sich die Welt richtig an.
+        Ich will mehr von <em>uns</em>. Mehr Alltagsmomente, mehr Lachen, mehr „Wir“.
+      </p>
+      <p><strong>Ich. Liebe. Dich.</strong></p>
+    </div>
+    <div class="ft">
+      <button id="okLetter" class="btn primary">🫶</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
